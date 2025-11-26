@@ -1,0 +1,15 @@
+{
+  "name": "avril-lavigne-fansite",
+  "version": "1.0.0",
+  "description": "Avril Lavigne Fan Site with Bulletin Board",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^3.6.0",
+    "body-parser": "^1.20.2",
+    "ejs": "^3.1.9"
+  }
+}
