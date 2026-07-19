@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Avril Lavigne 팬사이트</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/animations.css">
 </head>
 <body>
     <header>
@@ -33,9 +34,9 @@
 
         <section class="about">
             <div class="container">
-                <h2>About Avril Lavigne</h2>
+                <h2 class="reveal">About Avril Lavigne</h2>
                 <div class="about-grid">
-                    <div class="about-text">
+                    <div class="about-text reveal reveal-delay-1">
                         <p>에이브릴 라빈은 캐나다 출신의 싱어송라이터로, 2000년대 초반부터 팝 펑크와 얼터너티브 록 장르에서 활동해왔습니다.</p>
                         <p>"Complicated", "Sk8er Boi", "My Happy Ending" 등의 히트곡으로 전 세계적인 사랑을 받고 있습니다.</p>
                         <ul class="achievements">
@@ -44,26 +45,26 @@
                             <li>다수의 음악상 수상</li>
                         </ul>
                     </div>
-                    <img src="https://picsum.photos/400/300?random=2" alt="Avril Performance" class="about-image">
+                    <img src="https://picsum.photos/400/300?random=2" alt="Avril Performance" class="about-image reveal reveal-delay-2">
                 </div>
             </div>
         </section>
 
         <section class="discography">
             <div class="container">
-                <h2>주요 앨범</h2>
+                <h2 class="reveal">주요 앨범</h2>
                 <div class="album-grid">
-                    <div class="album-card">
+                    <div class="album-card reveal">
                         <img src="https://picsum.photos/200/200?random=3" alt="Let Go">
                         <h3>Let Go (2002)</h3>
                         <p>데뷔 앨범으로 "Complicated", "Sk8er Boi" 수록</p>
                     </div>
-                    <div class="album-card">
+                    <div class="album-card reveal reveal-delay-1">
                         <img src="https://picsum.photos/200/200?random=4" alt="Under My Skin">
                         <h3>Under My Skin (2004)</h3>
                         <p>"My Happy Ending", "Nobody's Home" 수록</p>
                     </div>
-                    <div class="album-card">
+                    <div class="album-card reveal reveal-delay-2">
                         <img src="https://picsum.photos/200/200?random=5" alt="The Best Damn Thing">
                         <h3>The Best Damn Thing (2007)</h3>
                         <p>"Girlfriend", "When You're Gone" 수록</p>
@@ -78,5 +79,24 @@
             <p>&copy; 2024 Avril Lavigne 팬사이트. 모든 권리 보유.</p>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            var reveals = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window) || !reveals.length) {
+                reveals.forEach(function (el) { el.classList.add('visible'); });
+                return;
+            }
+            var observer = new IntersectionObserver(function (entries, obs) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+            reveals.forEach(function (el) { observer.observe(el); });
+        })();
+    </script>
 </body>
 </html>
